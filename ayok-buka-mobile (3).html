@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pilihan Yes or No</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100dvh;
+      margin: 0;
+      background: url('https://i.ibb.co/5XYrjTw4/d79f8797c5c254b78f8177e2cfd795af.jpg') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-box {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 90%;
+      font-size: 18px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      margin: 10px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .no {
+      background-color: #dc3545;
+      color: white;
+      position: relative;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .popup-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 24px;
+      color: #e83e8c;
+      max-width: 90%;
+    }
+
+    .popup .close {
+      cursor: pointer;
+      padding: 10px 15px;
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 20px;
+    }
+
+    .love-heart {
+      position: absolute;
+      font-size: 24px;
+      color: #ff69b4;
+      animation: floatHeart 5s linear infinite;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-200px) scale(1.5);
+      }
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .love-heart:nth-child(1) { left: 10%; animation-duration: 8s; }
+    .love-heart:nth-child(2) { left: 30%; animation-duration: 7s; animation-delay: 1s; }
+    .love-heart:nth-child(3) { left: 50%; animation-duration: 6s; animation-delay: 2s; }
+    .love-heart:nth-child(4) { left: 70%; animation-duration: 5s; animation-delay: 3s; }
+    .love-heart:nth-child(5) { left: 90%; animation-duration: 6s; animation-delay: 4s; }
+  </style>
+</head>
+<body>
+
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+  <div class="love-heart">❤️</div>
+
+  <div class="question-box" id="questionBox">
+    <p>Mau balikan gak?</p>
+    <button class="btn yes" onclick="showLovePopup()">Yes</button>
+    <button class="btn no" onclick="moveNoButton()">No</button>
+  </div>
+
+  <div class="popup" id="lovePopup">
+    <div class="popup-content">
+      ❤️ Love ❤️
+      <br />
+      <button class="close" onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function showLovePopup() {
+      document.getElementById('lovePopup').style.display = 'flex';
+    }
+
+    function closePopup() {
+      document.getElementById('lovePopup').style.display = 'none';
+    }
+
+    function moveNoButton() {
+      const button = document.querySelector('.no');
+      const box = document.getElementById('questionBox');
+      const boxRect = box.getBoundingClientRect();
+
+      const maxX = window.innerWidth - 100;
+      const maxY = window.innerHeight - 50;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      button.style.position = 'fixed';
+      button.style.left = randomX + 'px';
+      button.style.top = randomY + 'px';
+    }
+  </script>
+
+</body>
+</html>
